@@ -35,7 +35,7 @@ src/
   config/       modulos.jsx (código de módulo → pantalla) e iconos.js
   context/      AuthContext (sesión, permisos con puede(modulo, permiso))
   components/   piezas de UI reutilizables (botones, modal, badges, estados de carga/error)
-  features/     una carpeta por módulo: propietarios, mascotas, citas, historial, veterinarios, seguridad
+  features/     una carpeta por módulo: propietarios, mascotas, citas, historial, veterinarios, seguridad, dashboard (KPIs)
   lib/          useRecurso (carga de listas), fechas y utilidades
   pages/        LoginPage y DashboardPage
 ```

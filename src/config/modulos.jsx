@@ -8,6 +8,7 @@ import { VeterinariosTab } from '../features/veterinarios/VeterinariosTab'
 import { RolesTab } from '../features/seguridad/RolesTab'
 import { PerfilesTab } from '../features/seguridad/PerfilesTab'
 import { ModulosTab } from '../features/seguridad/ModulosTab'
+import { IndicadoresTab } from '../features/dashboard/IndicadoresTab'
 
 // Qué módulos EXISTEN, cuáles se ven y con qué permisos lo decide la base de datos (/auth/me).
 // Aquí solo se asocia el "codigo" de cada módulo con el componente que dibuja su pantalla.
@@ -32,6 +33,7 @@ const pantallas = {
   SEG_ROLES: RolesTab,
   SEG_PERFILES: PerfilesTab,
   SEG_MODULOS: ModulosTab,
+  ANA_DASHBOARD: IndicadoresTab,
 }
 
 export const pantallaDe = (codigo) => pantallas[codigo] ?? EnConstruccion

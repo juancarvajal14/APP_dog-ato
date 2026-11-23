@@ -35,7 +35,7 @@ export function Modal({ abierto, onCerrar, titulo, descripcion, children, ancho 
             aria-modal="true"
             aria-labelledby="modal-titulo"
             className={cn(
-              'relative w-full max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-2xl shadow-ink/20',
+              'relative w-full max-h-[90dvh] overflow-y-auto rounded-2xl bg-white shadow-2xl shadow-ink/20',
               ancho,
             )}
             initial={{ opacity: 0, scale: 0.95, y: 12 }}
@@ -43,7 +43,7 @@ export function Modal({ abierto, onCerrar, titulo, descripcion, children, ancho 
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ type: 'spring', duration: 0.35, bounce: 0.15 }}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-sand px-6 py-5">
+            <div className="flex items-start justify-between gap-4 border-b border-sand px-4 py-4 sm:px-6 sm:py-5">
               <div>
                 <h2 id="modal-titulo" className="font-heading text-lg text-ink">
                   {titulo}
@@ -59,7 +59,7 @@ export function Modal({ abierto, onCerrar, titulo, descripcion, children, ancho 
                 <X className="size-5" />
               </button>
             </div>
-            <div className="px-6 py-5">{children}</div>
+            <div className="px-4 py-4 sm:px-6 sm:py-5">{children}</div>
           </motion.div>
         </div>
       )}

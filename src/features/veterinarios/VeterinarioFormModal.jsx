@@ -51,7 +51,7 @@ function Formulario({ onCerrar, onGuardado }) {
 
   return (
     <form onSubmit={manejarEnvio} className="space-y-4">
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <Label htmlFor="nombre" requerido>
             Nombre
@@ -66,7 +66,7 @@ function Formulario({ onCerrar, onGuardado }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div>
           <Label htmlFor="tipo_documento" requerido>
             Tipo
@@ -96,7 +96,7 @@ function Formulario({ onCerrar, onGuardado }) {
         <Input id="direccion" value={form.direccion} onChange={actualizar('direccion')} />
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <Label htmlFor="especialidad">Especialidad</Label>
           <Input id="especialidad" value={form.especialidad} onChange={actualizar('especialidad')} />
@@ -111,7 +111,7 @@ function Formulario({ onCerrar, onGuardado }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 border-t border-sand pt-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 border-t border-sand pt-4">
         <div>
           <Label htmlFor="email" requerido>
             Correo de acceso

@@ -1,10 +1,12 @@
 import {
   CalendarClock,
+  ChartPie,
   Circle,
   ClipboardList,
   HeartPulse,
   IdCard,
   KeyRound,
+  LayoutDashboard,
   PawPrint,
   Shield,
   Stethoscope,
@@ -24,6 +26,8 @@ export const iconos = {
   'paw-print': PawPrint,
   'calendar-clock': CalendarClock,
   'clipboard-list': ClipboardList,
+  'chart-pie': ChartPie,
+  'layout-dashboard': LayoutDashboard,
 }
 
 export const nombresDeIconos = Object.keys(iconos)

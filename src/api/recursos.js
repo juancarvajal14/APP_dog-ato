@@ -46,3 +46,17 @@ export const cambiarEstadoModulo = (id, activo) => enviar('PATCH', `/modulos/${i
 
 export const obtenerMatriz = (idPerfil) => peticion(`/perfiles/${idPerfil}/permisos`)
 export const guardarMatriz = (idPerfil, asignaciones) => enviar('PUT', `/perfiles/${idPerfil}/permisos`, { asignaciones })
+
+// Dashboard de KPIs (los resultados los calcula el ETL y se leen desde MongoDB)
+const consulta = (parametros) => {
+  const texto = new URLSearchParams(
+    Object.entries(parametros).filter(([, valor]) => valor !== null && valor !== undefined && valor !== ''),
+  ).toString()
+  return texto ? `?${texto}` : ''
+}
+
+export const resumenKpis = (veterinarioId) => peticion(`/dashboard/resumen${consulta({ veterinario_id: veterinarioId })}`)
+export const serieKpi = (codigo, veterinarioId, limite) =>
+  peticion(`/dashboard/kpis/${codigo}/serie${consulta({ veterinario_id: veterinarioId, limite })}`)
+export const comparativoKpi = (codigo) => peticion(`/dashboard/kpis/${codigo}/comparativo`)
+export const actualizarKpis = () => enviar('POST', '/dashboard/actualizar')

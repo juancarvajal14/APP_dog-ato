@@ -33,7 +33,7 @@ function Formulario({ onCerrar, onGuardado }) {
 
   return (
     <form onSubmit={manejarEnvio} className="space-y-4">
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <Label htmlFor="nombre" requerido>
             Nombre
@@ -54,7 +54,7 @@ function Formulario({ onCerrar, onGuardado }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <Label htmlFor="raza">Raza</Label>
           <Input id="raza" value={form.raza} onChange={actualizar('raza')} placeholder="Labrador" />
@@ -70,7 +70,7 @@ function Formulario({ onCerrar, onGuardado }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <Label htmlFor="fecha_nacimiento">Fecha de nacimiento</Label>
           <Input id="fecha_nacimiento" type="date" value={form.fecha_nacimiento} onChange={actualizar('fecha_nacimiento')} />

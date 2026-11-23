@@ -1,4 +1,4 @@
-import { LogOut, Zap, Database } from 'lucide-react'
+import { Database, LogOut, X, Zap } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useAuth } from '../../context/AuthContext'
 import { iconoDe } from '../../config/modulos'
@@ -7,7 +7,7 @@ import { BadgeRol } from '../ui/Badge'
 import { Marca } from './Marca'
 import { cn } from '../../lib/cn'
 
-function OpcionMenu({ opcion, activa, onSeleccionar }) {
+function OpcionMenu({ opcion, activa, onSeleccionar, idPestana }) {
   const Icono = iconoDe(opcion.icono)
   return (
     <button
@@ -20,7 +20,7 @@ function OpcionMenu({ opcion, activa, onSeleccionar }) {
     >
       {activa && (
         <motion.span
-          layoutId="pestana-activa"
+          layoutId={idPestana}
           className="absolute inset-0 rounded-xl bg-primary-50"
           transition={{ type: 'spring', duration: 0.4, bounce: 0.2 }}
         />
@@ -31,28 +31,50 @@ function OpcionMenu({ opcion, activa, onSeleccionar }) {
   )
 }
 
-export function Sidebar({ opcionActiva, onSeleccionar }) {
+export function Sidebar({ opcionActiva, onSeleccionar, onCerrar, className, idPestana = 'pestana-activa' }) {
   const { sesion, cerrarSesion } = useAuth()
   const { usuario, menu, origenCredenciales } = sesion
   const rol = usuario.roles.includes('Administrador') ? 'administrador' : 'veterinario'
 
   return (
-    <aside className="flex h-full w-64 shrink-0 flex-col border-r border-sand bg-white">
-      <div className="px-5 py-6">
+    <aside className={cn('flex h-full w-64 shrink-0 flex-col border-r border-sand bg-white', className)}>
+      <div className="flex items-center justify-between px-5 py-6">
         <Marca />
+        {onCerrar && (
+          <button
+            type="button"
+            onClick={onCerrar}
+            aria-label="Cerrar menú"
+            className="flex size-9 cursor-pointer items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-sand/70"
+          >
+            <X className="size-5" />
+          </button>
+        )}
       </div>
 
       {/* El menú completo (carpetas y opciones) viene de la base de datos */}
       <nav className="flex-1 space-y-5 overflow-y-auto px-3">
         {menu.map((nodo) =>
           nodo.ruta ? (
-            <OpcionMenu key={nodo.codigo} opcion={nodo} activa={opcionActiva === nodo.codigo} onSeleccionar={onSeleccionar} />
+            <OpcionMenu
+              key={nodo.codigo}
+              opcion={nodo}
+              activa={opcionActiva === nodo.codigo}
+              onSeleccionar={onSeleccionar}
+              idPestana={idPestana}
+            />
           ) : (
             <div key={nodo.codigo}>
               <p className="mb-1.5 px-3.5 text-[11px] font-semibold uppercase tracking-wider text-ink-faint">{nodo.nombre}</p>
               <div className="space-y-1">
                 {nodo.hijos.map((hijo) => (
-                  <OpcionMenu key={hijo.codigo} opcion={hijo} activa={opcionActiva === hijo.codigo} onSeleccionar={onSeleccionar} />
+                  <OpcionMenu
+                    key={hijo.codigo}
+                    opcion={hijo}
+                    activa={opcionActiva === hijo.codigo}
+                    onSeleccionar={onSeleccionar}
+                    idPestana={idPestana}
+                  />
                 ))}
               </div>
             </div>

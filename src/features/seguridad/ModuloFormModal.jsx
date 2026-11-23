@@ -49,7 +49,7 @@ function Formulario({ modulo, carpetas, onCerrar, onGuardado }) {
 
   return (
     <form onSubmit={manejarEnvio} className="space-y-4">
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <Label htmlFor="tipo-modulo" requerido>
             Tipo
@@ -85,7 +85,7 @@ function Formulario({ modulo, carpetas, onCerrar, onGuardado }) {
       </div>
 
       {esOpcion && (
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <Label htmlFor="ruta-modulo" requerido>
               Ruta
@@ -114,7 +114,7 @@ function Formulario({ modulo, carpetas, onCerrar, onGuardado }) {
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <Label htmlFor="icono-modulo">Icono</Label>
           <Select id="icono-modulo" value={form.icono} onChange={actualizar('icono')}>
