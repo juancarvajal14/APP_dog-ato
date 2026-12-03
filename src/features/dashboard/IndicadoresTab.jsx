@@ -11,6 +11,9 @@ import { formatearNumero } from './formato'
 import { DetalleKpi } from './DetalleKpi'
 import { KpiTarjeta } from './KpiTarjeta'
 
+// Los KPIs se recalculan solos en el servidor cuando cambian los datos; la pantalla los vuelve a leer cada 5 s
+const REFRESCO_MS = 5000
+
 function Cumplimiento({ totales }) {
   const partes = [
     { clave: 'cumplen', texto: 'Cumplen', icono: CheckCircle2, color: 'bg-success', tono: 'text-success' },
@@ -85,6 +88,16 @@ export function IndicadoresTab() {
     }
   }, [clave, veterinarioId])
 
+  useEffect(() => {
+    const temporizador = setInterval(() => {
+      if (document.hidden) return
+      resumenKpis(veterinarioId)
+        .then((resumen) => setEstado((previo) => (previo.clave === clave ? { ...previo, resumen } : previo)))
+        .catch(() => {})
+    }, REFRESCO_MS)
+    return () => clearInterval(temporizador)
+  }, [clave, veterinarioId])
+
   const puedeVerTodos = Boolean(estado.resumen?.puede_ver_todos)
   useEffect(() => {
     if (!puedeVerTodos) return
@@ -124,7 +137,7 @@ export function IndicadoresTab() {
         kpi={elegido}
         veterinario={resumen.veterinario}
         puedeVerTodos={resumen.puede_ver_todos}
-        version={version}
+        version={`${version}|${ejecucion?.id ?? ''}`}
       />
     ) : null
 

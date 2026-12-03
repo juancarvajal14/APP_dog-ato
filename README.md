@@ -22,6 +22,10 @@ Otros scripts: `npm run build` (producción), `npm run lint`, `npm run preview`.
 | Administrador | admin@veterinaria.com | Admin12345* |
 | Veterinario | andres.gomez@dogato.com | Vet12345* |
 
+## Dashboard de KPIs
+`src/features/dashboard/` lee los KPIs ya calculados (`/dashboard/*`). El API los recalcula solo cada vez que cambian los datos, y
+la pantalla vuelve a leer el resumen cada 5 segundos mientras está visible, así que los cambios aparecen sin recargar.
+
 ## Cómo funciona el menú
 El menú, los iconos y los botones visibles dependen de lo que responde `/auth/me` (módulos y permisos de la base de datos).
 `src/config/modulos.jsx` solo asocia el **código** de cada módulo con la pantalla que lo dibuja; un módulo nuevo creado desde
